@@ -61,7 +61,7 @@ jobs:
 
       - name: Upload Eval Report Artifact
         if: always() && matrix.python-version == '3.12'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: plumb-eval-report-py312
           path: eval_report.json
