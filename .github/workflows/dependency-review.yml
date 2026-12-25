@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
 
       - name: Dependency Review
-        uses: actions/dependency-review-action@v4
+        uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: moderate
           # VEX waiver (audited 2026-12-25): GHSA-rr9w-vmjp-9cg9 affects pillow <= 13.0.0
