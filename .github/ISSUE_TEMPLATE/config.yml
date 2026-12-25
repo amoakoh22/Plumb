@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private Disclosure)
+    url: https://github.com/amoakoh22/Plumb/security/advisories/new
+    about: Report security issues privately via GitHub Security Advisories — never via public issues.
+  - name: Project Ledger & Roadmap
+    url: https://github.com/amoakoh22/Plumb/blob/main/LEDGER.md
+    about: Review completed milestones, active workstreams, and planned roadmap items.
