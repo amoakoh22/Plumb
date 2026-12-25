@@ -20,5 +20,10 @@ jobs:
         uses: actions/dependency-review-action@v4
         with:
           fail-on-severity: moderate
+          # VEX waiver (audited 2026-12-25): GHSA-rr9w-vmjp-9cg9 affects pillow <= 13.0.0
+          # (mandatory transitive dep of build123d->threejs-materials) with no upstream patch yet,
+          # and only impacts PIL.ImageMath integer div/mod which Plumb never invokes.
+          # Remove this waiver once Dependabot upgrades pillow > 13.0.0.
+          allow-ghsas: GHSA-rr9w-vmjp-9cg9
           deny-licenses: GPL-2.0, GPL-3.0, AGPL-3.0
           comment-summary-in-pr: always
