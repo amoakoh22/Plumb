@@ -1,0 +1,68 @@
+name: CI — Verified CAD/BIM & Robotics Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, Test, PoCs & Agent Evals (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies (frozen lockfile)
+        run: uv sync --extra dev --python ${{ matrix.python-version }} --frozen
+
+      - name: Lint with ruff
+        run: uv run ruff check .
+
+      - name: Run PoC 1 (Architecture IFC4 Room Module) + EXPRESS Rules
+        run: |
+          uv run python pocs/arch_room_module/generate.py
+          uv run python pocs/arch_room_module/verify.py
+          uv run python -m ifcopenshell.validate --rules pocs/arch_room_module/outputs/room_module.ifc
+
+      - name: Run PoC 2 (Robotics NEMA-17 Bracket STEP + STL + URDF)
+        run: |
+          uv run python pocs/robotics_nema17_bracket/generate.py
+          uv run python pocs/robotics_nema17_bracket/verify.py
+
+      - name: Run Agent Verification & Adversarial Eval Suite
+        run: uv run plumb eval --report-out eval_report.json
+
+      - name: Run pytest suite
+        run: uv run pytest
+
+      - name: Upload Eval Report Artifact
+        if: always() && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: plumb-eval-report-py312
+          path: eval_report.json
+          retention-days: 14

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/amoakoh22/Plumb/schemas/bim_spec.schema.json",
+  "title": "Plumb Architectural BIM Specification (Stage A)",
+  "description": "Formal engineering specification for parametric IFC4 architectural modules verified by Plumb.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "domain",
+    "project_name",
+    "ifc_schema",
+    "units",
+    "coordinate_system",
+    "tolerances",
+    "room",
+    "slabs",
+    "openings",
+    "exports"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "domain": {
+      "type": "string",
+      "const": "architecture_bim"
+    },
+    "project_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site_name": {
+      "type": "string",
+      "default": "DefaultSite"
+    },
+    "building_name": {
+      "type": "string",
+      "default": "DefaultBuilding"
+    },
+    "storey_name": {
+      "type": "string",
+      "default": "GroundFloor"
+    },
+    "ifc_schema": {
+      "type": "string",
+      "enum": ["IFC4", "IFC4X3"]
+    },
+    "units": {
+      "type": "string",
+      "enum": ["mm"]
+    },
+    "coordinate_system": {
+      "type": "object",
+      "required": ["right_handed", "z_up", "origin"],
+      "additionalProperties": false,
+      "properties": {
+        "right_handed": { "type": "boolean", "const": true },
+        "z_up": { "type": "boolean", "const": true },
+        "origin": {
+          "type": "string",
+          "description": "Datum description (e.g., exterior_south_west_floor_top)"
+        }
+      }
+    },
+    "tolerances": {
+      "type": "object",
+      "required": ["dimensional_mm", "max_clash_volume_mm3", "volume_relative"],
+      "additionalProperties": false,
+      "properties": {
+        "dimensional_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "max_clash_volume_mm3": { "type": "number", "minimum": 0 },
+        "volume_relative": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "room": {
+      "type": "object",
+      "required": ["interior_length_mm", "interior_width_mm", "clear_height_mm", "wall_thickness_mm"],
+      "additionalProperties": false,
+      "properties": {
+        "interior_length_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "interior_width_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "clear_height_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "wall_thickness_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "wall_material": { "type": "string", "default": "Reinforced Concrete" },
+        "wall_is_external": { "type": "boolean", "default": true },
+        "wall_load_bearing": { "type": "boolean", "default": true }
+      }
+    },
+    "slabs": {
+      "type": "object",
+      "required": ["floor_thickness_mm", "roof_thickness_mm"],
+      "additionalProperties": false,
+      "properties": {
+        "floor_thickness_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "roof_thickness_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "slab_material": { "type": "string", "default": "Cast-in-Place Concrete" }
+      }
+    },
+    "openings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "host_wall", "width_mm", "height_mm", "sill_height_mm", "offset_from_wall_start_mm"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["door", "window"] },
+          "host_wall": { "type": "string", "enum": ["SouthWall", "NorthWall", "WestWall", "EastWall"] },
+          "width_mm": { "type": "number", "exclusiveMinimum": 0 },
+          "height_mm": { "type": "number", "exclusiveMinimum": 0 },
+          "sill_height_mm": { "type": "number", "minimum": 0 },
+          "offset_from_wall_start_mm": { "type": "number", "minimum": 0 },
+          "panel_thickness_mm": { "type": "number", "exclusiveMinimum": 0, "default": 45.0 }
+        }
+      }
+    },
+    "exports": {
+      "type": "object",
+      "required": ["ifc_filename"],
+      "additionalProperties": false,
+      "properties": {
+        "ifc_filename": { "type": "string", "pattern": "\\.ifc$" }
+      }
+    }
+  }
+}

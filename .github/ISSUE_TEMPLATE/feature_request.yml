@@ -1,0 +1,30 @@
+name: Feature Request / Engineering Proposal
+description: Propose a new CAD/BIM/robotics domain, verification rule, exporter, or MCP adapter.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Target Engineering Domain
+      options:
+        - Architecture / BIM (IFC4 / IFC4X3 / DXF)
+        - Robotics / Mechanical (STEP / IGES / URDF / SDF / MuJoCo)
+        - Verification Gate / Agent Evals
+        - MCP Bridge / Tooling / CLI
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Engineering Problem & Motivation
+      description: What verified engineering capability is missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: verification_plan
+    attributes:
+      label: Proposed Stage A-D Verification Criteria
+      description: How will we mathematically prove outputs are valid (exact tolerances, schema rules, clash checks, and adversarial eval cases)?
+    validations:
+      required: true

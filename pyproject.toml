@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "plumb-cad"
+version = "0.1.0"
+description = "Spec-driven, mathematically verified open-source parametric CAD/BIM and robotics agent toolkit."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.13"
+authors = [
+    { name = "Plumb Maintainers" }
+]
+keywords = [
+    "cad",
+    "bim",
+    "ifc4",
+    "step",
+    "urdf",
+    "robotics",
+    "build123d",
+    "ifcopenshell",
+    "parametric",
+    "formal-verification",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Manufacturing",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "build123d>=0.8.0",
+    "ifcopenshell>=0.8.0",
+    "jsonschema>=4.23.0",
+    "manifold3d>=3.0.0",
+    "mujoco>=3.2.0",
+    "numpy>=1.26.0",
+    "trimesh>=4.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+plumb = "plumb.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/amoakoh22/Plumb"
+Repository = "https://github.com/amoakoh22/Plumb"
+Issues = "https://github.com/amoakoh22/Plumb/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/plumb"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "pocs", "benchmarks", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

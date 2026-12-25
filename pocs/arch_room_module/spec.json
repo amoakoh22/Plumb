@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "domain": "architecture_bim",
+  "project_name": "Plumb_RoomModule_PoC1",
+  "site_name": "PlumbTestSite",
+  "building_name": "ModularUnit_A",
+  "storey_name": "Level_00_Ground",
+  "ifc_schema": "IFC4",
+  "units": "mm",
+  "coordinate_system": {
+    "right_handed": true,
+    "z_up": true,
+    "origin": "exterior_south_west_floor_top"
+  },
+  "tolerances": {
+    "dimensional_mm": 0.01,
+    "max_clash_volume_mm3": 0.0,
+    "volume_relative": 0.0005
+  },
+  "room": {
+    "interior_length_mm": 4000.0,
+    "interior_width_mm": 3000.0,
+    "clear_height_mm": 2800.0,
+    "wall_thickness_mm": 200.0,
+    "wall_material": "Reinforced Concrete",
+    "wall_is_external": true,
+    "wall_load_bearing": true
+  },
+  "slabs": {
+    "floor_thickness_mm": 200.0,
+    "roof_thickness_mm": 200.0,
+    "slab_material": "Cast-in-Place Concrete"
+  },
+  "openings": [
+    {
+      "name": "MainEntryDoor",
+      "kind": "door",
+      "host_wall": "SouthWall",
+      "width_mm": 900.0,
+      "height_mm": 2100.0,
+      "sill_height_mm": 0.0,
+      "offset_from_wall_start_mm": 1750.0,
+      "panel_thickness_mm": 45.0
+    }
+  ],
+  "exports": {
+    "ifc_filename": "room_module.ifc"
+  }
+}

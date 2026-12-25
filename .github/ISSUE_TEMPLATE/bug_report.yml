@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a verification failure, geometry defect, schema error, or CLI bug.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! For security vulnerabilities, please use **Security -> Report a vulnerability** instead.
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Affected Component
+      options:
+        - Architecture / BIM (IFC4)
+        - Robotics / Mechanical (STEP / URDF)
+        - Verification Engine / Schemas
+        - Agent Evals / Benchmarks
+        - CLI / Packaging / CI
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the defect or unexpected verification result.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps & Verification Output
+      description: Include spec.json snippet, commands run, and exact stdout/stderr.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g., Ubuntu 24.04, Python 3.12, plumb-cad 0.1.0"
+    validations:
+      required: true

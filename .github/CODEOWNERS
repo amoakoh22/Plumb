@@ -1,0 +1,9 @@
+# Default code owners for Plumb
+* @amoakoh22
+
+# Security, governance, schemas, and CI/CD require maintainer review
+/SECURITY.md @amoakoh22
+/GOVERNANCE.md @amoakoh22
+/schemas/ @amoakoh22
+/.github/ @amoakoh22
+/src/plumb/ @amoakoh22
