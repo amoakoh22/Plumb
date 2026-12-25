@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Transient generated CAD/BIM outputs & downloaded benchmark caches
+outputs/
+pocs/**/outputs/
+benchmarks/cache/
+evals/outputs/
+*.log
+
+# Secrets / local env (never commit)
+.env
+.env.*
+!.env.example

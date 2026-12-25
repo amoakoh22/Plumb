@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/amoakoh22/Plumb/schemas/robotics_spec.schema.json",
+  "title": "Plumb Robotics / Mechanical Specification (Stage A)",
+  "description": "Formal engineering specification for parametric B-Rep mechanical & robotics components verified by Plumb.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "domain",
+    "part_name",
+    "standard_reference",
+    "units",
+    "material",
+    "tolerances",
+    "geometry",
+    "motor_interface",
+    "base_mounting",
+    "mating_reference_motor",
+    "exports"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "domain": { "type": "string", "const": "robotics_mechanical" },
+    "part_name": { "type": "string", "minLength": 1 },
+    "standard_reference": { "type": "string", "minLength": 1 },
+    "units": { "type": "string", "enum": ["mm"] },
+    "material": {
+      "type": "object",
+      "required": ["name", "density_g_cm3"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "density_g_cm3": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "tolerances": {
+      "type": "object",
+      "required": [
+        "dimensional_mm",
+        "concentricity_mm",
+        "volume_relative",
+        "max_clash_volume_mm3"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dimensional_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "concentricity_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "volume_relative": { "type": "number", "exclusiveMinimum": 0 },
+        "max_clash_volume_mm3": { "type": "number", "minimum": 0 }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "required": [
+        "width_mm",
+        "faceplate_height_mm",
+        "base_depth_mm",
+        "thickness_mm",
+        "gusset_thickness_mm",
+        "gusset_leg_mm",
+        "outer_fillet_mm"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "faceplate_height_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "base_depth_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "thickness_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "gusset_thickness_mm": { "type": "number", "minimum": 0 },
+        "gusset_leg_mm": { "type": "number", "minimum": 0 },
+        "outer_fillet_mm": { "type": "number", "minimum": 0 }
+      }
+    },
+    "motor_interface": {
+      "type": "object",
+      "required": [
+        "center_height_mm",
+        "pilot_bore_diameter_mm",
+        "bolt_spacing_mm",
+        "bolt_hole_diameter_mm",
+        "bolt_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "center_height_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "pilot_bore_diameter_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "bolt_spacing_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "bolt_hole_diameter_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "bolt_count": { "type": "integer", "const": 4 }
+      }
+    },
+    "base_mounting": {
+      "type": "object",
+      "required": [
+        "hole_spacing_x_mm",
+        "hole_spacing_y_mm",
+        "hole_center_y_mm",
+        "hole_diameter_mm",
+        "hole_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hole_spacing_x_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "hole_spacing_y_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "hole_center_y_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "hole_diameter_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "hole_count": { "type": "integer", "const": 4 }
+      }
+    },
+    "mating_reference_motor": {
+      "type": "object",
+      "required": [
+        "body_width_mm",
+        "body_height_mm",
+        "body_length_mm",
+        "pilot_diameter_mm",
+        "pilot_height_mm",
+        "shaft_diameter_mm",
+        "shaft_length_mm"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "body_width_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "body_height_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "body_length_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "pilot_diameter_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "pilot_height_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "shaft_diameter_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "shaft_length_mm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "exports": {
+      "type": "object",
+      "required": ["step_filename", "stl_filename", "urdf_filename"],
+      "additionalProperties": false,
+      "properties": {
+        "step_filename": { "type": "string", "pattern": "\\.(step|stp)$" },
+        "stl_filename": { "type": "string", "pattern": "\\.stl$" },
+        "urdf_filename": { "type": "string", "pattern": "\\.urdf$" }
+      }
+    }
+  }
+}
